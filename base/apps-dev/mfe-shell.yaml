@@ -31,4 +31,4 @@ spec:
         - op: replace
           path: /spec/hosts
           value:
-            - ai.k8s
+            - dataagent.k8s
