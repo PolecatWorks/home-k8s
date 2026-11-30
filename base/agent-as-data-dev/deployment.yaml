@@ -1,5 +1,5 @@
-# Create the secret manually in the agent-as-data-dev namespace if private:
-# kubectl create secret generic aad-gh-pat -n agent-as-data-dev --from-literal=username=<USER> --from-literal=password=<PAT>
+# GitHub App credentials (polecatworks-github-app) are pushed from the auth namespace
+# via push-github-app-secret.yaml.
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
@@ -8,9 +8,10 @@ metadata:
   namespace: agent-as-data-dev
 spec:
   interval: 1m0s
+  provider: github
   url: https://github.com/PolecatWorks/agent-as-data.git
   secretRef:
-    name: aad-gh-pat
+    name: polecatworks-github-app
   ref:
     branch: main
 ---
@@ -35,9 +36,10 @@ metadata:
   namespace: agent-as-data-dev
 spec:
   interval: 1m0s
+  provider: github
   url: https://github.com/PolecatWorks/Angry-agent.git
   secretRef:
-    name: aad-gh-pat
+    name: polecatworks-github-app
   ref:
     branch: main
 ---
@@ -62,9 +64,10 @@ metadata:
   namespace: agent-as-data-dev
 spec:
   interval: 1m0s
+  provider: github
   url: https://github.com/PolecatWorks/data-engine.git
   secretRef:
-    name: aad-gh-pat
+    name: polecatworks-github-app
   ref:
     branch: main
 ---
@@ -89,9 +92,10 @@ metadata:
   namespace: agent-as-data-dev
 spec:
   interval: 1m0s
+  provider: github
   url: https://github.com/PolecatWorks/Graphrag.git
   secretRef:
-    name: aad-gh-pat
+    name: polecatworks-github-app
   ref:
     branch: main
 ---
@@ -116,9 +120,10 @@ metadata:
   namespace: agent-as-data-dev
 spec:
   interval: 1m0s
+  provider: github
   url: https://github.com/PolecatWorks/Mfe-shell.git
   secretRef:
-    name: aad-gh-pat
+    name: polecatworks-github-app
   ref:
     branch: main
 ---

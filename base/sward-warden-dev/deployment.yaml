@@ -1,5 +1,5 @@
-# Create the secret manually in the sward-warden-dev namespace:
-# kubectl create secret generic sw-gh-pat -n sward-warden-dev --from-literal=username=<USER> --from-literal=password=<PAT>
+# GitHub App credentials (polecatworks-github-app) are pushed from the auth namespace
+# via push-github-app-secret.yaml.
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
@@ -8,9 +8,10 @@ metadata:
   namespace: sward-warden-dev
 spec:
   interval: 1m0s
+  provider: github
   url: https://github.com/PolecatWorks/sward-warden.git
   secretRef:
-    name: sw-gh-pat
+    name: polecatworks-github-app
   ref:
     branch: main
 ---
