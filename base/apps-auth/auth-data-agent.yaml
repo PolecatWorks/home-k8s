@@ -2,7 +2,7 @@
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: keycloak-aad-dev-sa
+  name: keycloak-data-agent-sa
   namespace: auth
 spec:
   refreshInterval: 1h
@@ -10,7 +10,7 @@ spec:
   target:
     template:
       data:
-        username: aad-dev-admin-sa
+        username: data-agent-admin-sa
         password: "{{ .password }}"
   dataFrom:
     - sourceRef:
@@ -23,21 +23,23 @@ spec:
 apiVersion: v1.edp.epam.com/v1
 kind: KeycloakClient
 metadata:
-  name: aad-dev-admin-sa
+  name: data-agent-admin-sa
   namespace: auth
 spec:
-  clientId: aad-dev-admin-sa
+  clientId: data-agent-admin-sa
   name: AgentAsData Dev Admin Service Account
   realmRef:
     name: master
     kind: KeycloakRealm
-  secret: $keycloak-aad-dev-sa:password
+  secret: $keycloak-data-agent-sa:password
   public: false
   protocol: openid-connect
   serviceAccount:
     enabled: true
+    realmRoles:
+      - create-realm
     clientRoles:
-      - clientId: aad-dev-realm
+      - clientId: data-agent-realm
         roles:
           - manage-realm
           - manage-clients
@@ -48,26 +50,26 @@ spec:
 apiVersion: external-secrets.io/v1alpha1
 kind: PushSecret
 metadata:
-  name: push-keycloak-aad-dev-sa-to-aad-dev-ns
+  name: push-keycloak-data-agent-sa-to-data-agent-ns
   namespace: auth
 spec:
   refreshInterval: 1m0s
   updatePolicy: Replace # Pushes and overwrites immediately
   deletionPolicy: Delete # Deletes from provider when PushSecret is gone
   secretStoreRefs:
-    - name: push-secrets-to-agent-as-data-dev-ns
+    - name: push-secrets-to-data-agent-dev-ns
       kind: SecretStore
   selector:
     secret:
-      name: keycloak-aad-dev-sa # The source secret
+      name: keycloak-data-agent-sa # The source secret
   data:
     - match:
         secretKey: username # The source secret key
         remoteRef:
-          remoteKey: keycloak-aad-dev-sa # name of the target secret
+          remoteKey: keycloak-data-agent-sa # name of the target secret
           property: username # The key in the target secret
     - match:
         secretKey: password
         remoteRef:
-          remoteKey: keycloak-aad-dev-sa # Must match the one above to put both in one secret
+          remoteKey: keycloak-data-agent-sa # Must match the one above to put both in one secret
           property: password

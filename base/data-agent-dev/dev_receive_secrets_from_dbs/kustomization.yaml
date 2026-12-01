@@ -2,11 +2,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 metadata:
-  name: agent-as-data-dev-secret-receive-from-auth
-namespace: agent-as-data-dev
+  name: data-agent-dev-secret-receive-from-dbs
+namespace: data-agent-dev
 resources:
   - ../../eso_receive_secrets.yaml
-nameSuffix: -from-auth
+nameSuffix: -from-dbs
 patches:
   - target:
       kind: RoleBinding
@@ -16,4 +16,4 @@ patches:
         value:
           kind: ServiceAccount
           name: sa-externalsecret
-          namespace: auth
+          namespace: dbs
