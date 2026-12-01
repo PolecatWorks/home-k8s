@@ -2,11 +2,11 @@
 apiVersion: v1.edp.epam.com/v1
 kind: Keycloak
 metadata:
-  name: keycloak-aad-dev
+  name: keycloak-data-agent
   namespace: agent-as-data-dev
 spec:
   adminType: serviceAccount
-  secret: keycloak-aad-dev-sa
+  secret: keycloak-data-agent-sa
   url: http://keycloak-keycloakx-http.auth.svc.cluster.local/auth
 ---
 apiVersion: v1.edp.epam.com/v1
@@ -15,8 +15,8 @@ metadata:
   name: dev
   namespace: agent-as-data-dev
 spec:
-  realmName: aad-dev
+  realmName: data-agent
   keycloakRef:
     kind: Keycloak
-    name: keycloak-aad-dev
+    name: keycloak-data-agent
   displayName: Realm for agent-as-data-dev environment
