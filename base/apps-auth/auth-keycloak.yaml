@@ -132,12 +132,8 @@ spec:
   http:
   - corsPolicy:
       allowOrigins:
-      - exact: http://aad.k8s
-      - exact: https://aad.k8s
-      - exact: http://ai.k8s
-      - exact: https://ai.k8s
-      - exact: http://agent-as-data.k8s
-      - exact: https://agent-as-data.k8s
+      - exact: http://dataagent.k8s
+      - exact: https://dataagent.k8s
       - exact: http://localhost:4200
       allowMethods:
       - GET
