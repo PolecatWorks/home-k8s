@@ -20,3 +20,94 @@ spec:
     kind: Keycloak
     name: keycloak-data-agent
   displayName: Realm for data-agent-dev environment
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: dataagentadmins
+  namespace: data-agent-dev
+spec:
+  name: dataagentadmins
+  realmRef:
+    kind: KeycloakRealm
+    name: dev
+  clientRoles:
+    - clientId: data-engine-api
+      roles:
+        - compute:execute
+        - profile:run
+        - query:run
+    - clientId: angry-agent-api
+      roles:
+        - agent:create
+        - agent:execute
+        - agent:admin
+    - clientId: graphrag-api
+      roles:
+        - graph:read
+        - graph:write
+    - clientId: agent-as-data-api
+      roles:
+        - agent:read
+        - agent:author
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: dataagentreaders
+  namespace: data-agent-dev
+spec:
+  name: dataagentreaders
+  realmRef:
+    kind: KeycloakRealm
+    name: dev
+  clientRoles:
+    - clientId: data-engine-api
+      roles:
+        - profile:run
+        - query:run
+    - clientId: angry-agent-api
+      roles:
+        - agent:execute
+    - clientId: graphrag-api
+      roles:
+        - graph:read
+    - clientId: agent-as-data-api
+      roles:
+        - agent:read
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmUser
+metadata:
+  name: dataagent-admin
+  namespace: data-agent-dev
+spec:
+  username: dataagent-admin
+  email: dataagent-admin@polecatworks.local
+  firstName: DataAgent
+  lastName: Admin
+  enabled: true
+  emailVerified: true
+  groups:
+    - dataagentadmins
+  realmRef:
+    kind: KeycloakRealm
+    name: dev
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmUser
+metadata:
+  name: dataagent-reader
+  namespace: data-agent-dev
+spec:
+  username: dataagent-reader
+  email: dataagent-reader@polecatworks.local
+  firstName: DataAgent
+  lastName: Reader
+  enabled: true
+  emailVerified: true
+  groups:
+    - dataagentreaders
+  realmRef:
+    kind: KeycloakRealm
+    name: dev
