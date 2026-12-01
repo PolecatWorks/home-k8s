@@ -3,7 +3,7 @@ apiVersion: v1.edp.epam.com/v1
 kind: Keycloak
 metadata:
   name: keycloak-data-agent
-  namespace: agent-as-data-dev
+  namespace: data-agent-dev
 spec:
   adminType: serviceAccount
   secret: keycloak-data-agent-sa
@@ -13,10 +13,10 @@ apiVersion: v1.edp.epam.com/v1
 kind: KeycloakRealm
 metadata:
   name: dev
-  namespace: agent-as-data-dev
+  namespace: data-agent-dev
 spec:
   realmName: data-agent
   keycloakRef:
     kind: Keycloak
     name: keycloak-data-agent
-  displayName: Realm for agent-as-data-dev environment
+  displayName: Realm for data-agent-dev environment

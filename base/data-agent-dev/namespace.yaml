@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: agent-as-data-dev
+  name: data-agent-dev
   labels:
     toolkit.fluxcd.io/tenant: app
     istio-injection: enabled
