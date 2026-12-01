@@ -31,6 +31,25 @@ spec:
   realmRef:
     kind: KeycloakRealm
     name: dev
+  clientRoles:
+    - clientId: data-engine-api
+      roles:
+        - compute:execute
+        - profile:run
+        - query:run
+    - clientId: angry-agent-api
+      roles:
+        - agent:create
+        - agent:execute
+        - agent:admin
+    - clientId: graphrag-api
+      roles:
+        - graph:read
+        - graph:write
+    - clientId: agent-as-data-api
+      roles:
+        - agent:read
+        - agent:author
 ---
 apiVersion: v1.edp.epam.com/v1
 kind: KeycloakRealmGroup
@@ -42,6 +61,20 @@ spec:
   realmRef:
     kind: KeycloakRealm
     name: dev
+  clientRoles:
+    - clientId: data-engine-api
+      roles:
+        - profile:run
+        - query:run
+    - clientId: angry-agent-api
+      roles:
+        - agent:execute
+    - clientId: graphrag-api
+      roles:
+        - graph:read
+    - clientId: agent-as-data-api
+      roles:
+        - agent:read
 ---
 apiVersion: v1.edp.epam.com/v1
 kind: KeycloakRealmUser
