@@ -16,8 +16,7 @@ metadata:
   namespace: radar
 spec:
   interval: 24h0m0s
-  type: oci
-  url: oci://ghcr.io/skyhook-io/charts/radar
+  url: https://skyhook-io.github.io/helm-charts
 ---
 # Install htpasswd if needed: brew install httpd (macOS) or apt install apache2-utils (Linux)
 # Create the file and enter the password when prompted
