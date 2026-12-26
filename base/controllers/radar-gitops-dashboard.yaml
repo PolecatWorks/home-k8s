@@ -50,7 +50,7 @@ metadata:
   namespace: radar
 spec:
   hosts:
-    - radar.k8s
+    - radar.app.k8s
   gateways:
     - istio-ingress/k8s-gateway
     - mesh # applies to all the sidecars in the mesh
