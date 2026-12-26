@@ -33,7 +33,7 @@ spec:
   chart:
     spec:
       chart: radar
-      version: 1.5.26
+      version: "*"
       sourceRef:
         kind: HelmRepository
         name: skyhook
