@@ -9,6 +9,7 @@ metadata:
   labels:
     toolkit.fluxcd.io/tenant: gitops
 ---
+apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
   name: skyhook
