@@ -37,7 +37,9 @@ spec:
         kind: HelmRepository
         name: skyhook
   interval: 24h0m0s
-  values: {}
+  values:
+    allowedHosts:
+      - radar.app.k8s
 ---
 apiVersion: networking.istio.io/v1beta1
 kind: VirtualService
@@ -53,4 +55,4 @@ spec:
   http:
     - route:
         - destination:
-            host: radar-radar.radar.svc.cluster.local
+            host: radar.radar.svc.cluster.local
