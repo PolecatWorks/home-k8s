@@ -1,0 +1,59 @@
+# helm repo add skyhook https://skyhook-io.github.io/helm-charts
+# helm repo update skyhook
+# helm upgrade --install radar skyhook/radar -n radar --create-namespace
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: radar
+  labels:
+    toolkit.fluxcd.io/tenant: gitops
+---
+kind: HelmRepository
+metadata:
+  name: skyhook
+  namespace: radar
+spec:
+  interval: 24h0m0s
+  type: oci
+  url: https://skyhook-io.github.io/helm-charts
+---
+# Install htpasswd if needed: brew install httpd (macOS) or apt install apache2-utils (Linux)
+# Create the file and enter the password when prompted
+# htpasswd -cB auth admin
+# # Create the secret
+# kubectl create secret generic radar-basic-auth --from-file=auth -n radar
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: radar
+  namespace: radar
+spec:
+  chart:
+    spec:
+      chart: radar
+      version: 1.5.26
+      sourceRef:
+        kind: HelmRepository
+        name: skyhook
+  interval: 24h0m0s
+  values:
+    ingress:
+      enabled: true
+      host: radar.arc.bennygreene.com
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: radar
+  namespace: radar
+spec:
+  hosts:
+    - radar.k8s
+  gateways:
+    - istio-ingress/k8s-gateway
+    - mesh # applies to all the sidecars in the mesh
+  http:
+    - route:
+        - destination:
+            host: radar-radar.radar.svc.cluster.local
