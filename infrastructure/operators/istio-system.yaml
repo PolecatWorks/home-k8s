@@ -13,7 +13,7 @@ metadata:
   namespace: istio-system
 spec:
   interval: 60m
-  url: https://istio-release.storage.googleapis.com/charts
+  url: https://blob.istio.io/istio-release/charts
 ---
 # helm upgrade -i istio-base istio/base -n istio-system
 apiVersion: helm.toolkit.fluxcd.io/v2
