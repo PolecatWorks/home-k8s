@@ -17,7 +17,7 @@ metadata:
 spec:
   interval: 24h0m0s
   type: oci
-  url: https://skyhook-io.github.io/helm-charts
+  url: oci://ghcr.io/skyhook-io/charts/radar
 ---
 # Install htpasswd if needed: brew install httpd (macOS) or apt install apache2-utils (Linux)
 # Create the file and enter the password when prompted
@@ -38,10 +38,7 @@ spec:
         kind: HelmRepository
         name: skyhook
   interval: 24h0m0s
-  values:
-    ingress:
-      enabled: true
-      host: radar.arc.bennygreene.com
+  values: {}
 ---
 apiVersion: networking.istio.io/v1beta1
 kind: VirtualService
