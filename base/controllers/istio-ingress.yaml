@@ -42,6 +42,7 @@ spec:
       hosts:
         - "*.homek8s.polecatworks.com"
         - "*.k8s"
+        - "*.app.k8s"
         - "sw-dev.polecatworks.com"
 ---
 apiVersion: networking.istio.io/v1
@@ -59,3 +60,4 @@ spec:
         protocol: HTTP
       hosts:
         - "*.k8s"
+        - "*.app.k8s"
