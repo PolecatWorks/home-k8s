@@ -237,7 +237,7 @@ metadata:
   namespace: confluent
 spec:
   hosts:
-    - kafbat-ui.k8s
+    - kafbat-ui.app.k8s
   gateways:
     - istio-ingress/k8s-gateway
     - mesh # applies to all the sidecars in the mesh

@@ -24,7 +24,7 @@ metadata:
   namespace: longhorn-system
 spec:
   hosts:
-  - longhorn.k8s
+  - longhorn.app.k8s
   gateways:
   - istio-ingress/k8s-gateway
   - mesh # applies to all the sidecars in the mesh
