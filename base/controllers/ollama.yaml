@@ -62,7 +62,7 @@ metadata:
   namespace: ollama
 spec:
   hosts:
-    - ollama.k8s
+    - ollama.app.k8s
   gateways:
     - istio-ingress/k8s-gateway
     - mesh # applies to all the sidecars in the mesh

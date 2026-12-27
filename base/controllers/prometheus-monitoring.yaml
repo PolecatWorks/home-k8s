@@ -8,7 +8,7 @@ metadata:
   namespace: prometheus-stack
 spec:
   hosts:
-  - prometheus.k8s
+  - prometheus.app.k8s
   gateways:
   - istio-ingress/k8s-gateway
   - mesh # applies to all the sidecars in the mesh
