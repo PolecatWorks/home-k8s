@@ -125,15 +125,15 @@ metadata:
   namespace: auth
 spec:
   hosts:
-  - keycloak.k8s
+  - keycloak.app.k8s
   gateways:
   - istio-ingress/polecatworks-gateway
   - mesh # applies to all the sidecars in the mesh
   http:
   - corsPolicy:
       allowOrigins:
-      - exact: http://dataagent.k8s
-      - exact: https://dataagent.k8s
+      - exact: http://dataagent.app.k8s
+      - exact: https://dataagent.app.k8s
       - exact: http://localhost:4200
       allowMethods:
       - GET

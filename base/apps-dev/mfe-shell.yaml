@@ -31,4 +31,4 @@ spec:
         - op: replace
           path: /spec/hosts
           value:
-            - dev-ai.k8s
+            - dev-ai.app.k8s
